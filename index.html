@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1015" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Targets" />
+  <title>Targets · Yearly Plan</title>
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('yearly_plan_theme_v1');
+        var theme = (t === 'light' || t === 'dark') ? t : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var m = document.getElementById('themeColorMeta');
+        if (m) m.setAttribute('content', theme === 'dark' ? '#0e1015' : '#f0f4f9');
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cosmos-bg" aria-hidden="true">
+    <div class="nebula-layer"></div>
+    <div class="starfield-layer"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Minimal Single-Row Floating Header -->
+    <header class="top-header">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="Targets logo" class="brand-logo-img" width="36" height="36" />
+        <div class="brand-meta">
+          <h1 class="brand-title">Yearly Plan</h1>
+          <button type="button" class="save-status" id="saveStatus" title="All changes auto-save automatically. Click for Cloud Sync settings.">
+            <span class="status-dot" id="saveDot"></span>
+            <span id="saveText">Auto-saved</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Dashboard views">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="yearly" id="tabYearly">
+          <svg class="tab-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="3" />
+            <path d="M8 2v4M16 2v4M3 10h18" />
+          </svg>
+          <span>Plans</span>
+          <span class="tab-count" id="tabCountYearly">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="followup" id="tabFollowUp">
+          <svg class="tab-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>Follow-Up</span>
+          <span class="tab-count" id="tabCountFollowUp">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="insights" id="tabInsights">
+          <svg class="tab-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" />
+            <path d="m19 9-5 5-4-4-3 3" />
+          </svg>
+          <span>Insights</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="globalSearch" placeholder="Search…" autocomplete="off" aria-label="Search plans and follow-ups" />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnQuickNew" title="Add a new plan or follow-up (N)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Add</span>
+        </button>
+
+        <button type="button" class="btn btn-icon mobile-search-btn" id="btnMobileSearch" aria-label="Search" aria-expanded="false" title="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-icon-pill" id="btnCloudSync" title="GitHub Sync" aria-label="GitHub Sync">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+          </svg>
+          <span class="sync-dot" id="syncBadgeDot" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="btnThemeToggle" aria-label="Toggle theme" title="Toggle light / dark theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41-1.41" />
+          </svg>
+        </button>
+
+        <div class="dropdown" id="dataDropdown">
+          <button type="button" class="btn btn-icon" id="btnDataMenu" aria-haspopup="true" aria-expanded="false" aria-label="Data and backup menu" title="Data &amp; backups">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+              <path d="M3 12a9 3 0 0 0 18 0" />
+            </svg>
+          </button>
+          <div class="dropdown-menu" id="dataMenu" role="menu" hidden>
+            <button type="button" class="dropdown-item" id="btnOpenCloudSync" role="menuitem">
+              <span class="dropdown-item-title">GitHub Cloud Sync</span>
+              <span class="dropdown-item-desc" id="cloudSyncDesc">Sync across phone &amp; laptop</span>
+            </button>
+            <div class="dropdown-sep"></div>
+            <button type="button" class="dropdown-item" id="btnLinkFile" role="menuitem">
+              <span class="dropdown-item-title">Link <code>data.json</code></span>
+              <span class="dropdown-item-desc" id="linkFileDesc">Auto-save directly to local file</span>
+            </button>
+            <button type="button" class="dropdown-item" id="btnUnlinkFile" role="menuitem" hidden>
+              <span class="dropdown-item-title">Unlink <code>data.json</code></span>
+              <span class="dropdown-item-desc">Stop direct file sync</span>
+            </button>
+            <div class="dropdown-sep"></div>
+            <button type="button" class="dropdown-item" id="btnExportJson" role="menuitem">
+              <span class="dropdown-item-title">Export JSON backup</span>
+              <span class="dropdown-item-desc">Download full snapshot</span>
+            </button>
+            <button type="button" class="dropdown-item" id="btnImportJson" role="menuitem">
+              <span class="dropdown-item-title">Import JSON backup</span>
+              <span class="dropdown-item-desc">Restore or load saved data</span>
+            </button>
+            <button type="button" class="dropdown-item" id="btnExportMd" role="menuitem">
+              <span class="dropdown-item-title">Export Markdown checklist</span>
+              <span class="dropdown-item-desc">Clean readable summary (.md)</span>
+            </button>
+            <div class="dropdown-sep"></div>
+            <button type="button" class="dropdown-item dropdown-item-danger" id="btnResetSeed" role="menuitem">
+              <span class="dropdown-item-title">Reset to initial data</span>
+              <span class="dropdown-item-desc">Restore default records</span>
+            </button>
+          </div>
+        </div>
+        <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+      </div>
+    </header>
+
+    <!-- Main Bento Workspace -->
+    <main class="main-content">
+      <div class="search-banner" id="searchBanner" hidden>
+        <span id="searchBannerText"></span>
+        <button type="button" class="link-btn" id="searchBannerClear">Clear search</button>
+      </div>
+
+      <section id="viewYearly" class="view-panel" role="tabpanel" aria-labelledby="tabYearly"></section>
+      <section id="viewFollowUp" class="view-panel" role="tabpanel" aria-labelledby="tabFollowUp" hidden></section>
+      <section id="viewInsights" class="view-panel" role="tabpanel" aria-labelledby="tabInsights" hidden></section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Offline-first PWA &middot; Auto-saved locally</span>
+      <span><kbd>/</kbd> Search &middot; <kbd>N</kbd> New &middot; <kbd>Esc</kbd> Close</span>
+    </footer>
+  </div>
+
+  <!-- Mobile Floating 3-Tab Bottom Navigation -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-btn active" data-tab="yearly" aria-current="page">
+      <span class="mobile-nav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="3" />
+          <path d="M8 2v4M16 2v4M3 10h18" />
+        </svg>
+        <span class="mobile-nav-badge" id="mobCountYearly">0</span>
+      </span>
+      <span class="mobile-nav-label">Plans</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="followup">
+      <span class="mobile-nav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11l3 3L22 4" />
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </svg>
+        <span class="mobile-nav-badge" id="mobCountFollowUp">0</span>
+      </span>
+      <span class="mobile-nav-label">Follow-Up</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="insights">
+      <span class="mobile-nav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18" />
+          <path d="m19 9-5 5-4-4-3 3" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Insights</span>
+    </button>
+  </nav>
+
+  <!-- Mobile Floating Action Button -->
+  <button type="button" class="mobile-fab" id="btnMobileFab" aria-label="Add new item" title="Add item">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  </button>
+
+  <!-- VisionOS Right Slide-Over Inspector Drawer -->
+  <div class="modal-backdrop modal-backdrop-drawer" id="itemModalBackdrop" hidden>
+    <div class="modal modal-drawer" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+      <div class="modal-header">
+        <h2 id="itemModalTitle">Edit Item</h2>
+        <button type="button" class="btn-close" data-close-modal="itemModalBackdrop" aria-label="Close">&times;</button>
+      </div>
+      <form id="itemModalForm" class="modal-body">
+        <div class="field" id="fieldItemType" hidden>
+          <label for="itemTypeSelect">List</label>
+          <select id="itemTypeSelect">
+            <option value="yearly">Yearly Plan</option>
+            <option value="followup">Follow-Up</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="itemTitleInput">Title</label>
+          <input type="text" id="itemTitleInput" required maxlength="240" placeholder="Write a goal or follow-up…" />
+        </div>
+
+        <div class="field-row">
+          <div class="field" id="fieldItemYear">
+            <label for="itemYearSelect">Year</label>
+            <div class="select-with-add">
+              <select id="itemYearSelect"></select>
+              <button type="button" class="btn-inline-plus" id="btnDrawerAddYear" title="Add new year" aria-label="Add new year">+</button>
+            </div>
+            <div class="drawer-new-cat-wrap" id="drawerNewYearWrap" hidden>
+              <input type="number" id="drawerNewYearInput" min="2000" max="2100" placeholder="e.g. 2027" aria-label="New year" />
+              <button type="button" class="btn btn-primary btn-sm" id="btnDrawerNewYearSave">Add</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="itemCategorySelect" id="itemCategoryLabel">Category</label>
+            <div class="select-with-add">
+              <select id="itemCategorySelect"></select>
+              <button type="button" class="btn-inline-plus" id="btnDrawerAddCat" title="Create new category" aria-label="Create new category">+</button>
+            </div>
+            <div class="drawer-new-cat-wrap" id="drawerNewCatWrap" hidden>
+              <input type="text" id="drawerNewCatInput" maxlength="40" placeholder="New name…" aria-label="New category or topic name" />
+              <button type="button" class="btn btn-primary btn-sm" id="btnDrawerNewCatSave">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-checks">
+          <label class="inline-check" id="itemCompletedWrap">
+            <input type="checkbox" id="itemCompletedInput" />
+            <span>Done</span>
+          </label>
+        </div>
+
+        <div class="field field-grow">
+          <label for="itemNotesInput">Notes <span class="muted">(optional)</span></label>
+          <textarea id="itemNotesInput" rows="4" placeholder="Context, milestones, links, or reflections…"></textarea>
+        </div>
+
+        <div class="modal-footer drawer-footer">
+          <button type="button" class="btn btn-danger-ghost" id="btnModalDelete" hidden>Delete</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-secondary" id="btnModalDuplicate" hidden>Duplicate</button>
+            <button type="button" class="btn btn-secondary" data-close-modal="itemModalBackdrop">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="btnModalSave">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Year Modal -->
+  <div class="modal-backdrop" id="yearModalBackdrop" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="yearModalTitle">
+      <div class="modal-header">
+        <h2 id="yearModalTitle">Add Year</h2>
+        <button type="button" class="btn-close" data-close-modal="yearModalBackdrop" aria-label="Close">&times;</button>
+      </div>
+      <form id="yearModalForm" class="modal-body">
+        <div class="field">
+          <label for="yearNumberInput">Year</label>
+          <input type="number" id="yearNumberInput" min="2000" max="2100" required />
+        </div>
+        <div class="field">
+          <label for="yearMottoInput">Motto <span class="muted">(optional)</span></label>
+          <input type="text" id="yearMottoInput" maxlength="160" placeholder="e.g. Build steadily &amp; enjoy the process" />
+        </div>
+        <label class="inline-check" id="carryOverWrap">
+          <input type="checkbox" id="yearCarryOverInput" />
+          <span id="carryOverLabel">Carry over incomplete goals from latest year</span>
+        </label>
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-secondary" data-close-modal="yearModalBackdrop">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create Year</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GitHub Cloud Sync Modal -->
+  <div class="modal-backdrop" id="syncModalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+      <div class="modal-header">
+        <h2 id="syncModalTitle">GitHub Cloud Sync</h2>
+        <button type="button" class="btn-close" data-close-modal="syncModalBackdrop" aria-label="Close">&times;</button>
+      </div>
+      <form id="syncModalForm" class="modal-body">
+        <div class="sync-status-box" id="syncStatusBox" role="status" aria-live="polite">Not connected</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="syncOwnerInput">Owner</label>
+            <input type="text" id="syncOwnerInput" value="ngaiyin1760" required autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="syncRepoInput">Repository (private data repo)</label>
+            <input type="text" id="syncRepoInput" value="yearly-plan-data" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="syncBranchInput">Branch</label>
+            <input type="text" id="syncBranchInput" value="main" required autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="syncPathInput">File Path</label>
+            <input type="text" id="syncPathInput" value="data.json" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="syncTokenInput">GitHub Personal Access Token (PAT)</label>
+          <div class="token-input-wrap">
+            <input type="password" id="syncTokenInput" autocomplete="off" placeholder="github_pat_..." />
+            <button type="button" class="btn btn-secondary btn-sm" id="btnToggleTokenVis">Show</button>
+          </div>
+          <p class="field-hint">Stored only in browser <code>localStorage</code> (<code>yearly_plan_gh_sync_v1</code>), never written to <code>data.json</code>, exports, or links. Use a fine-grained PAT with <strong>Contents: Read and write</strong> scoped only to the private <code>yearly-plan-data</code> repo. <code>yearly-plan</code> is the public code repo and is refused for sync.</p>
+        </div>
+
+        <label class="inline-check">
+          <input type="checkbox" id="syncAutoToggle" checked />
+          <span>Auto-sync changes to GitHub</span>
+        </label>
+
+        <div class="sync-actions-grid">
+          <button type="button" class="btn btn-secondary" id="btnSyncTest">Test Connection</button>
+          <button type="button" class="btn btn-secondary" id="btnSyncPull">Pull</button>
+          <button type="button" class="btn btn-primary" id="btnSyncPush">Push</button>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-ghost" id="btnSyncDisconnect" hidden>Disconnect</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnCopySyncLink" hidden title="Copy a setup link (owner/repo/branch/path only — no token) to configure sync on another device">Copy Setup Link</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-secondary" data-close-modal="syncModalBackdrop">Close</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop" id="confirmModalBackdrop" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle">Confirm Action</h2>
+        <button type="button" class="btn-close" data-close-modal="confirmModalBackdrop" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalText" class="confirm-text"></p>
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-secondary" data-close-modal="confirmModalBackdrop">Cancel</button>
+            <button type="button" class="btn btn-danger" id="btnConfirmOk">Confirm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Undo Region -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="seed-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

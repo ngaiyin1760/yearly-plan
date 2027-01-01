@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Targets — Cerulean Astrolabe Target Maskable Icon">
+  <defs>
+    <radialGradient id="daylight" cx="66%" cy="22%" r="82%" fx="66%" fy="22%">
+      <stop offset="0%" stop-color="#f4fbff"/>
+      <stop offset="56%" stop-color="#dcf1ff"/>
+      <stop offset="82%" stop-color="#bfe4ff"/>
+      <stop offset="100%" stop-color="#9fd4fb"/>
+    </radialGradient>
+    <radialGradient id="lensGlow" cx="44%" cy="38%" r="64%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.94"/>
+      <stop offset="58%" stop-color="#c6e7ff" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#0a558c" stop-opacity="0.14"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0a558c" stop-opacity="0.18"/>
+      <stop offset="62%" stop-color="#0a558c" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0a558c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bullseyeHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#dc2638" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#dc2638" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#dc2638" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bullseyeFill" cx="36%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#ff7584"/>
+      <stop offset="48%" stop-color="#dc2638"/>
+      <stop offset="100%" stop-color="#a31626"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Full-bleed Cerulean Sky daylight canvas for Android maskable & iOS home-screen shapes -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#daylight)"/>
+
+  <!-- Emblem scaled 0.76x centered comfortably inside maskable 80% safe zone -->
+  <g transform="translate(256 256) scale(0.76) translate(-256 -256)">
+    <circle cx="256" cy="256" r="228" fill="none" stroke="#ffffff" stroke-opacity="0.68" stroke-width="5.5"/>
+    <circle cx="256" cy="256" r="168" fill="url(#halo)"/>
+
+    <!-- Back half of tilted -25 deg orbital ellipse + back indigo waypoint dot -->
+    <g transform="rotate(-25 256 256)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 60 256 A 196 68 0 0 1 452 256" stroke="#0a558c" stroke-opacity="0.34" stroke-width="9"/>
+      <circle cx="382" cy="204" r="12" fill="#4f46e5" stroke="#f4fbff" stroke-width="4.5"/>
+    </g>
+
+    <!-- Central precision outer azimuth target ring -->
+    <circle cx="256" cy="256" r="102" fill="url(#lensGlow)" stroke="#0a558c" stroke-width="13"/>
+
+    <!-- 4 crisp cardinal crosshair ticks -->
+    <g fill="none" stroke="#0a558c" stroke-width="11" stroke-linecap="round">
+      <line x1="256" y1="124" x2="256" y2="182"/>
+      <line x1="256" y1="330" x2="256" y2="388"/>
+      <line x1="124" y1="256" x2="182" y2="256"/>
+      <line x1="330" y1="256" x2="388" y2="256"/>
+    </g>
+
+    <!-- Subtle inner dashed range ring -->
+    <circle cx="256" cy="256" r="58" fill="none" stroke="#167ac6" stroke-width="7" stroke-dasharray="14.2 10.1" stroke-linecap="round"/>
+
+    <!-- Luminous ruby-crimson bullseye core -->
+    <circle cx="256" cy="256" r="35" fill="url(#bullseyeHalo)"/>
+    <circle cx="256" cy="256" r="22" fill="url(#bullseyeFill)" stroke="#f4fbff" stroke-width="3.5"/>
+    <circle cx="249" cy="249" r="5" fill="#ff9ea8" fill-opacity="0.9"/>
+
+    <!-- Front half of tilted -25 deg orbital ellipse + front warm-gold orbiting planet -->
+    <g transform="rotate(-25 256 256)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 452 256 A 196 68 0 0 1 60 256" stroke="#0a558c" stroke-width="11"/>
+      <circle cx="118" cy="304" r="16" fill="#d99b26" stroke="#f4fbff" stroke-width="5.5"/>
+    </g>
+
+    <!-- Twin 4-point astronomical sparkles -->
+    <path d="M 398 92 Q 402 118 428 122 Q 402 126 398 152 Q 394 126 368 122 Q 394 118 398 92 Z" fill="#0a558c"/>
+    <path d="M 118 370 Q 120 386 136 388 Q 120 390 118 406 Q 116 390 100 388 Q 116 386 118 370 Z" fill="#167ac6"/>
+  </g>
+</svg>
